@@ -12,11 +12,22 @@
             inputmode: "search", enterkeyhint: "search", aria: { controls: "blog-search-results" } %>
         <button type="button" class="btn btn-outline-secondary" aria-label="Clear search" data-blog-search-clear>⌫</button>
       </div>
+      <div class="blog-search-toolbar">
+        <% if user_signed_in? %>
+          <%= link_to 'New Blog', new_blog_path, class: "blog-new-link" %>
+        <% end %>
+
+        <div class="blog-topic-filter">
+          <%= form.label :topic_id, "Topic", for: "blog-search-topic" %>
+          <%= form.collection_select :topic_id, @topics, :id, :title,
+              { include_blank: "All topics", selected: @selected_topic&.id },
+              { id: "blog-search-topic", class: "form-select", aria: { controls: "blog-search-results" } } %>
+        </div>
+      </div>
+      <noscript><%= form.submit "Search", class: "btn btn-outline-secondary mt-2" %></noscript>
       <p class="text-danger mb-0" role="status" data-blog-search-status></p>
     <% end %>
-  <% end %>
-
-  <% if user_signed_in? %>
+  <% elsif user_signed_in? %>
     <%= link_to 'New Blog', new_blog_path %>
   <% end %>
 </header>

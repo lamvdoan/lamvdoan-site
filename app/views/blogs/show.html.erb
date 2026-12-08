@@ -1,7 +1,7 @@
 <% if user_signed_in? %>
   <%= link_to 'Edit', edit_blog_path(@blog, anchor: "my_anchor") %> |
 <% end %>
-<%= link_to 'Back to Blog', blogs_path %>
+<%= link_to 'Back to Blog', blogs_path(@blog_list_params) %>
 
 
 <p class="blog-body">
@@ -9,5 +9,5 @@
 </p>
 
 <div class="blog-bottom-links">
-  <%= link_to "Back to Top", "#" %> | <%= link_to 'Back to Blog', blogs_path %>
+  <%= link_to "Back to Top", "#" %> | <%= link_to 'Back to Blog', blogs_path(@blog_list_params) %>
 </div>
