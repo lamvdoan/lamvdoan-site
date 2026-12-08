@@ -5,8 +5,7 @@ Rails.application.routes.draw do
   get 'home', to: 'pages#home'
   get 'about', to: 'pages#about'
   get 'resume', to: 'pages#resume'
-  get "/:wedding", to: "wedding#show",
-    constraints: ->(request) { !request.path_info.match?(%r{\A/topics(?:[./]|\z)}) }
+  get '/wedding', to: 'wedding#show', format: false
 
   root to: 'pages#home'
 end
