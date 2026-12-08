@@ -4,6 +4,7 @@ class BlogsController < ApplicationController
   layout "blog"
 
   before_action :set_blog, only: [:show, :edit, :update, :destroy]
+  before_action :set_blog_list_params, only: [:index, :show]
   before_action :set_title_on_header, except: [:update, :create, :destroy, :show]
 
   access all: [:show, :index], admin: :all
@@ -72,6 +73,12 @@ class BlogsController < ApplicationController
 
     def blog_params
       params.require(:blog).permit(:title, :body, :topic_id, :description)
+    end
+
+    def set_blog_list_params
+      @blog_list_params = request.query_parameters.slice("q", "topic_id", "page").select do |_key, value|
+        value.is_a?(String) && value.present?
+      end
     end
 
     def set_title_on_header
