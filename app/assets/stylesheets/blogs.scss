@@ -42,6 +42,43 @@ p {
   font-size: 3rem;
 }
 
+.blog-search-toolbar {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  gap: .5rem;
+  margin-top: .75rem;
+}
+
+.blog-new-link {
+  grid-column: 1;
+  justify-self: start;
+}
+
+.blog-topic-filter {
+  grid-column: 2;
+  display: flex;
+  align-items: center;
+  justify-self: center;
+  gap: .5rem;
+}
+
+.blog-topic-filter .form-select {
+  min-width: 0;
+  max-width: 18rem;
+}
+
+@media (max-width: 575.98px) {
+  .blog-search-toolbar {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .blog-topic-filter {
+    grid-column: 1;
+    max-width: 100%;
+  }
+}
+
 .nav-scroller {
   position: relative;
   z-index: 2;

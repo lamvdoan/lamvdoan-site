@@ -22,15 +22,15 @@
 
       <main role="main">
         <div class="row">
-          <aside class="col-md-3 blog-sidebar">
-            <%= render "shared/blog_sidebar" %>
-          </aside>
+          <% if @topics_on_sidebar %>
+            <aside class="col-md-3 blog-sidebar">
+              <%= render "shared/blog_sidebar" %>
+            </aside>
+          <% end %>
 
-          <div class="col-md-9 main">
+          <div class="<%= @topics_on_sidebar ? 'col-md-9' : 'col-12' %> main">
             <%= yield %>
           </div>
-
-
         </div>
       </main>
     </div>
