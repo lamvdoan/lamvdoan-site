@@ -3,7 +3,6 @@ class TopicsController < ApplicationController
   layout "blog"
 
   before_action :set_topic, only: [:show]
-  before_action :set_topics_with_blogs, only: [:show]
   before_action :set_title_on_header, only: [:show]
 
   def show
@@ -15,10 +14,6 @@ class TopicsController < ApplicationController
 
   def set_topic
     @topic = Topic.friendly.find(params[:id])
-  end
-
-  def set_topics_with_blogs
-    @topics_on_sidebar = Topic.has_blogs
   end
 
   def set_title_on_header
