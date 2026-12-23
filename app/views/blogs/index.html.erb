@@ -1,5 +1,7 @@
 <div id="blog-search-results">
-  <% if @query && @blogs.empty? %>
+  <% if @blogs.empty? && @selected_topic && @query %>
+    <p>No blog titles in <%= @selected_topic.title %> match “<%= @query %>”.</p>
+  <% elsif @query && @blogs.empty? %>
     <p>No blog titles match “<%= @query %>”.</p>
   <% end %>
 

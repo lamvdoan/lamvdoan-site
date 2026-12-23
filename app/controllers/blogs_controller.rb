@@ -4,7 +4,7 @@ class BlogsController < ApplicationController
   layout "blog"
 
   before_action :set_blog, only: [:show, :edit, :update, :destroy]
-  before_action :set_topics_on_sidebar, except: [:update, :create, :destroy]
+  before_action :set_blog_list_params, only: [:index, :show]
   before_action :set_title_on_header, except: [:update, :create, :destroy, :show]
 
   access all: [:show, :index], admin: :all
@@ -13,7 +13,11 @@ class BlogsController < ApplicationController
   def index
     query = params[:q]
     @query = query.strip.presence if query.is_a?(String)
+    @topics = Topic.has_blogs
+    @selected_topic = @topics.find { |topic| topic.id.to_s == params[:topic_id] }
+
     blogs = @query ? Blog.matching_title(@query) : Blog.all
+    blogs = blogs.where(topic_id: @selected_topic.id) if @selected_topic
     @blogs = blogs.order(created_at: :desc).page(params[:page])
     @title = title_delimiter("Blog")
   end
@@ -71,8 +75,10 @@ class BlogsController < ApplicationController
       params.require(:blog).permit(:title, :body, :topic_id, :description)
     end
 
-    def set_topics_on_sidebar
-      @topics_on_sidebar = Topic.has_blogs
+    def set_blog_list_params
+      @blog_list_params = request.query_parameters.slice("q", "topic_id", "page").select do |_key, value|
+        value.is_a?(String) && value.present?
+      end
     end
 
     def set_title_on_header

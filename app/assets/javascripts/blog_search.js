@@ -4,6 +4,8 @@ document.addEventListener("turbolinks:load", function () {
   if (!form || !results) return;
 
   const field = form.elements.q;
+  const topic = form.elements.topic_id;
+  const initialTopic = topic.value;
   const status = form.querySelector("[data-blog-search-status]");
   const initialResults = results.innerHTML;
   let timeout;
@@ -18,6 +20,7 @@ document.addEventListener("turbolinks:load", function () {
     const url = new URL(form.action);
     const query = field.value.trim();
     if (query) url.searchParams.set("q", query);
+    if (topic.value) url.searchParams.set("topic_id", topic.value);
 
     const controller = new AbortController();
     request = controller;
@@ -51,6 +54,11 @@ document.addEventListener("turbolinks:load", function () {
 
   field.addEventListener("input", queueSearch);
   field.addEventListener("compositionend", queueSearch);
+  topic.addEventListener("change", function () {
+    cancelSearch();
+    status.textContent = "";
+    search();
+  });
 
   form.querySelector("[data-blog-search-clear]").addEventListener("click", function () {
     field.value = "";
@@ -61,6 +69,7 @@ document.addEventListener("turbolinks:load", function () {
   document.addEventListener("turbolinks:before-cache", function () {
     cancelSearch();
     field.value = field.defaultValue;
+    topic.value = initialTopic;
     results.innerHTML = initialResults;
     status.textContent = "";
   }, { once: true });

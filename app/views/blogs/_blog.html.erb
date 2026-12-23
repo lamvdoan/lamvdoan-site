@@ -1,4 +1,4 @@
-<%= link_to blog.title, blog, class: "blog-title" %>
+<%= link_to blog.title, blog_path(blog, @blog_list_params || {}), class: "blog-title" %>
 
 <p class="blog-description">
   Last updated: <%= standard_date_format(blog.updated_at) %>
