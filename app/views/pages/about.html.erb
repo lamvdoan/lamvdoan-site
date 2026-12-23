@@ -1,8 +1,10 @@
 <main role="main" class="inner cover">
-  <div class="row">
-    <div class="col-md-8">
+  <%= render "shared/about_sidebar" %>
 
-      <div class="row content-section">
+  <div class="row">
+    <div class="col-12">
+
+      <div class="row content-section mt-4">
         <div class="col-md-5 center">
           <%= image_tag "LamDoan.jpg", width: 300, class: "about-image-mobile" %>
         </div>
@@ -16,7 +18,7 @@
 
       <div class="row content-section">
         <div class="col-md-5 center">
-          <%= image_tag "LamOutcome.jpg", width: 300 %>
+          <%= image_tag "LamOutcome.jpg", width: 300, class: "about-image-mobile"  %>
         </div>
         <div class="col-md-7">
           <h2>Rolling into the deep</h2>
@@ -38,8 +40,5 @@
         </div>
       </div>
     </div>
-
-    <div class="col-md-1"></div>
-    <%= render "shared/about_sidebar" %>
   </div>
 </main>
