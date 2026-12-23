@@ -181,6 +181,13 @@ h5.heading {
   margin: 0.2rem 0rem 2.8rem 0rem;
 }
 
+@media (max-width: 767.98px) {
+  .content-section img {
+    width: 100%;
+    height: auto;
+  }
+}
+
 .social-links {
   display: grid;
   grid-template-columns: repeat(5, 1fr);
