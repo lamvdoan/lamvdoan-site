@@ -184,7 +184,7 @@ GEM
       timeout
     net-smtp (0.5.2)
       net-protocol
-    nio4r (2.7.5)
+    nio4r (2.8.1)
     nokogiri (1.19.7)
       mini_portile2 (~> 2.8.2)
       racc (~> 1.4)
@@ -214,7 +214,7 @@ GEM
       reline (>= 0.6.0)
     pry-rails (0.3.11)
       pry (>= 0.13.0)
-    puma (8.0.2)
+    puma (8.0.4)
       nio4r (~> 2.0)
     racc (1.8.1)
     rack (3.2.9)
@@ -350,7 +350,7 @@ DEPENDENCIES
   pg (~> 1.7.0)
   pry (~> 0.16.1)
   pry-rails
-  puma (~> 8.0.2)
+  puma (~> 8.0.4)
   rails (~> 8.1.0)
   redcarpet (~> 3.3, >= 3.3.4)
   sass-rails (~> 6.0)

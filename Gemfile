@@ -4,7 +4,7 @@ git_source(:github) { |repo| "https://github.com/#{repo}.git" }
 gem 'rails', '~> 8.1.0'
 gem 'nokogiri', '>= 1.13.10'
 gem 'pg', '~> 1.7.0'
-gem 'puma', '~> 8.0.2'
+gem 'puma', '~> 8.0.4'
 gem 'sass-rails', '~> 6.0'
 gem 'sprockets', '~> 4.4'
 gem 'sprockets-rails', '~> 3.5'
